@@ -1,0 +1,27 @@
+Vagrant.configure("2") do |config|
+  config.vm.box = "ubuntu/jammy64"
+
+  # Machine 1: Server (controller mode)
+  config.vm.define "aachfennS" do |server|
+    server.vm.hostname = "aachfennS"
+    server.vm.network "private_network", ip: "192.168.56.110"
+    server.vm.provider "virtualbox" do |vb|
+      vb.name = "aachfennS"
+      vb.memory = 1024
+      vb.cpus = 1
+    end
+    server.vm.provision "shell", path: "scripts/server.sh"
+  end
+
+  # Machine 2: ServerWorker (agent mode)
+  config.vm.define "aachfennSW" do |worker|
+    worker.vm.hostname = "aachfennSW"
+    worker.vm.network "private_network", ip: "192.168.56.111"
+    worker.vm.provider "virtualbox" do |vb|
+      vb.name = "aachfennSW"
+      vb.memory = 512
+      vb.cpus = 1
+    end
+    worker.vm.provision "shell", path: "scripts/worker.sh"
+  end
+end
