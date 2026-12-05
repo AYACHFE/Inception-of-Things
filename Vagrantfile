@@ -1,8 +1,8 @@
 Vagrant.configure("2") do |config|
 	# Machine 1: Server
-	config.vm.define "aymaneS" do |server|
+	config.vm.define "aachfennS" do |server|
 	  server.vm.box = "ubuntu/focal64" # Use the latest stable Ubuntu LTS
-	  server.vm.hostname = "aymaneS"
+	  server.vm.hostname = "aachfennS"
 	  server.vm.network "private_network", ip: "192.168.56.110"
 	  server.vm.provider "virtualbox" do |vb|
 		vb.memory = 512
@@ -20,9 +20,9 @@ Vagrant.configure("2") do |config|
 	end
   
 	# Machine 2: ServerWorker
-	config.vm.define "aymaneSW" do |worker|
+	config.vm.define "aachfennSW" do |worker|
 	  worker.vm.box = "ubuntu/focal64"
-	  worker.vm.hostname = "aymaneSW"
+	  worker.vm.hostname = "aachfennSW"
 	  worker.vm.network "private_network", ip: "192.168.56.111"
 	  worker.vm.provider "virtualbox" do |vb|
 		vb.memory = 512
